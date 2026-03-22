@@ -6,7 +6,8 @@
   "type": "module",
   "main": "dist/index.js",
   "bin": {
-    "socraticode": "dist/index.js"
+    "socraticode": "dist/index.js",
+    "socraticode-opencode": "scripts/install-opencode.mjs"
   },
   "scripts": {
     "build": "tsc",
@@ -54,6 +55,8 @@
     "skills",
     "agents",
     "hooks",
+    "opencode",
+    "scripts",
     ".mcp.json",
     "LICENSE",
     "LICENSE-COMMERCIAL",
