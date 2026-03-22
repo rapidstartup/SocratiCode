@@ -14,6 +14,7 @@
 
 <p align="center">
   <a href="#claude-code-plugin-recommended-for-claude-code-users"><img src="https://img.shields.io/badge/Claude_Code-Install_Plugin-CC785C?style=flat-square&logoColor=white" alt="Install Claude Code Plugin"></a>
+  <a href="#opencode"><img src="https://img.shields.io/badge/OpenCode-Install_Commands-6366F1?style=flat-square&logoColor=white" alt="Install for OpenCode"></a>
   <a href="https://insiders.vscode.dev/redirect/mcp/install?name=socraticode&config=%7B%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22socraticode%22%5D%7D"><img src="https://img.shields.io/badge/VS_Code-Install_MCP_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white" alt="Install in VS Code"></a>
   <a href="https://insiders.vscode.dev/redirect/mcp/install?name=socraticode&config=%7B%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22socraticode%22%5D%7D&quality=insiders"><img src="https://img.shields.io/badge/VS_Code_Insiders-Install_MCP_Server-24bfa5?style=flat-square&logo=visualstudiocode&logoColor=white" alt="Install in VS Code Insiders"></a>
   <a href="cursor://anysphere.cursor-deeplink/mcp/install?name=socraticode&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsInNvY3JhdGljb2RlIl19"><img src="https://img.shields.io/badge/Cursor-Install_MCP_Server-F14C28?style=flat-square&logo=cursor&logoColor=white" alt="Install in Cursor"></a>
@@ -113,6 +114,30 @@ claude mcp add socraticode -- npx -y socraticode
 ```
 
 > **Updating:** `npx` caches the package after the first run. To get the latest version, clear the cache and restart your MCP host: `rm -rf ~/.npm/_npx && claude mcp restart socraticode`. Alternatively, use `npx -y socraticode@latest` in your config to always check for updates on startup (slightly slower).
+
+**OpenCode** — install workflow commands + MCP server (recommended):
+
+```bash
+npx socraticode-opencode          # local install (.opencode/ in current dir)
+npx socraticode-opencode --global  # global install (~/.config/opencode/)
+```
+
+This installs `/socraticode-explore` and `/socraticode-manage` slash commands and automatically adds the MCP server to your `opencode.json`. You can then run `/socraticode-manage` to index your first project.
+
+Or configure manually — add to your `opencode.json`:
+
+```json
+{
+  "mcp": {
+    "socraticode": {
+      "type": "local",
+      "command": ["npx", "-y", "socraticode"]
+    }
+  }
+}
+```
+
+> **OpenCode users**: After running the installer, add the [Agent Instructions](#agent-instructions) to your `opencode.json` `instructions` field for best results. The `/socraticode-manage` and `/socraticode-explore` commands guide the AI through the correct workflow automatically.
 
 **OpenAI Codex CLI** — add to `~/.codex/config.toml`:
 
